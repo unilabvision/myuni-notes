@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fafafa;
+  --foreground: #141414;
+  --surface: #ffffff;
+  --surface-muted: #f5f5f5;
+  --border: #e5e5e5;
+  --muted: #737373;
+  --primary: #a90013;
+  --primary-ui: #990000;
+  --primary-hover: #880000;
+  --secondary: #ffdee2;
+  --card-tint-1: #2a2a2a;
+  --card-tint-2: #1f2428;
+  --card-tint-3: #2b221c;
+  --card-tint-4: #1c2228;
+  --card-tint-5: #221c28;
+}
+
+.dark {
+  --background: #141414;
+  --foreground: #f5f5f5;
+  --surface: #1a1a1a;
+  --surface-muted: #222222;
+  --border: #2e2e2e;
+  --muted: #a3a3a3;
+  --primary: #a90013;
+  --primary-ui: #990000;
+  --primary-hover: #880000;
+  --secondary: #ffdee2;
+  --card-tint-1: #2a2a2a;
+  --card-tint-2: #1f2428;
+  --card-tint-3: #2b221c;
+  --card-tint-4: #1c2228;
+  --card-tint-5: #221c28;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-ui: var(--primary-ui);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --font-sans: var(--font-arimo);
+  --font-display: var(--font-syne);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-arimo), Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.text-gradient-brand {
+  display: inline-block;
+  background-image: linear-gradient(
+    105deg,
+    #f8f8f8 0%,
+    #ffdee2 55%,
+    #c45a63 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root:not(.dark) .text-gradient-brand {
+  background-image: linear-gradient(
+    105deg,
+    #141414 0%,
+    #5c1018 55%,
+    #990000 100%
+  );
+}
+
+.panel-gradient {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--primary-ui) 28%, var(--border));
+  background:
+    radial-gradient(
+      120% 90% at 0% 0%,
+      color-mix(in srgb, var(--primary-ui) 22%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 80% at 100% 100%,
+      color-mix(in srgb, #ffdee2 12%, transparent) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--surface) 92%, #990000) 0%,
+      var(--surface-muted) 55%,
+      var(--surface) 100%
+    );
+}
+
+.panel-gradient::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    color-mix(in srgb, #ffdee2 8%, transparent) 48%,
+    transparent 72%
+  );
+  opacity: 0.7;
+}
+
+.home-ambient {
+  background:
+    radial-gradient(
+      70% 45% at 15% 0%,
+      color-mix(in srgb, var(--primary-ui) 18%, transparent) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      55% 40% at 90% 10%,
+      color-mix(in srgb, #ffdee2 10%, transparent) 0%,
+      transparent 55%
+    ),
+    var(--background);
+}
+
+.create-card-gradient {
+  background:
+    radial-gradient(
+      80% 70% at 50% 20%,
+      color-mix(in srgb, var(--primary-ui) 18%, transparent) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--surface-muted) 80%, #3a1014) 0%,
+      var(--surface) 100%
+    );
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 50%, transparent) transparent;
+}
